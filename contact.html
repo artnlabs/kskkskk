@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact ARTN LABS | AI Development Agency - Get in Touch</title>
+    <meta name="description" content="Contact ARTN LABS for AI development services. Get in touch for consultations, quotes, and project discussions.">
+    <meta name="keywords" content="contact ARTN LABS, AI development contact, website development contact">
+    <!-- Same head structure as index.html -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        .contact-hero {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .contact-info-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1.125rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-details p {
+            color: var(--gray);
+            margin-bottom: 4px;
+        }
+
+        .contact-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: white;
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .map-section {
+            margin-top: 80px;
+        }
+
+        .map-container {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .map-placeholder-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .faq-preview {
+            margin-top: 80px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .faq-answer {
+            color: var(--gray);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info-card,
+            .contact-form-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Same preloader and navigation as index.html -->
+
+    <!-- Contact Hero -->
+    <section class="hero contact-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Get in <span class="gradient-text">Touch</span>
+                </h1>
+                <p class="hero-description">
+                    Have a project in mind? Let's discuss how AI can transform your business.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info-card">
+                    <h2 class="section-title" style="margin-bottom: 30px;">Contact Information</h2>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Our Location</h4>
+                            <p>East Champaran, Bihar, India</p>
+                            <p>Working remotely worldwide</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h4>Email Us</h4>
+                            <p>General Inquiries</p>
+                            <a href="mailto:support@artnlabs.shop" class="contact-link">support@artnlabs.shop</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>Call/WhatsApp</h4>
+                            <p>Available 10 AM - 7 PM IST</p>
+                            <a href="https://wa.me/7324980654" class="contact-link">+91 7324980654</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">💬</div>
+                        <div class="contact-details">
+                            <h4>Social Media</h4>
+                            <p>Connect with us</p>
+                            <div style="display: flex; gap: 15px; margin-top: 10px;">
+                                <a href="#" class="social-link" id="instagram-link-contact">
+                                    Instagram
+                                </a>
+                                <a href="#" class="social-link" id="youtube-link-contact">
+                                    YouTube
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-card">
+                    <h2 class="form-title">Send a Message</h2>
+                    <p class="form-subtitle">We'll respond within 24 hours</p>
+                    
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="contactName">Full Name *</label>
+                            <input type="text" id="contactName" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address *</label>
+                            <input type="email" id="contactEmail" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number</label>
+                            <input type="tel" id="contactPhone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactSubject">Subject *</label>
+                            <select id="contactSubject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="website">Website Development</option>
+                                <option value="app">App Development</option>
+                                <option value="ai">AI Integration</option>
+                                <option value="consultation">Free Consultation</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactMessage">Message *</label>
+                            <textarea id="contactMessage" name="message" required></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-block">
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 30px;">
+                    Where We're <span class="gradient-text">Located</span>
+                </h2>
+                
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <div class="map-placeholder-icon">🗺️</div>
+                        <h3>East Champaran, Bihar, India</h3>
+                        <p>Remote team serving clients worldwide</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Preview -->
+            <div class="faq-preview">
+                <h2 class="section-title" style="text-align: center; margin-bottom: 30px;">
+                    Frequently Asked <span class="gradient-text">Questions</span>
+                </h2>
+                
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question">What's your typical response time?</div>
+                        <div class="faq-answer">We respond to all inquiries within 24 hours during business days.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">Do you offer free consultations?</div>
+                        <div class="faq-answer">Yes, we offer a free 30-minute consultation to discuss your project.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">What are your working hours?</div>
+                        <div class="faq-answer">10 AM to 7 PM IST, Monday through Saturday.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">Do you work with international clients?</div>
+                        <div class="faq-answer">Yes, we work with clients from all over the world remotely.</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="faq.html" class="btn btn-outline">View All FAQs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-content">
+                    <h2 class="cta-title">Ready to Start Your Project?</h2>
+                    <p class="cta-description">Get a free quote and project timeline</p>
+                    <button class="btn btn-primary btn-lg" data-modal-trigger>
+                        Get Free Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Same footer and modal as index.html -->
+
+    <script>
+        // Contact form handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = new FormData(this);
+                    const data = Object.fromEntries(formData.entries());
+                    
+                    // Validate
+                    if (!data.name || !data.email || !data.subject || !data.message) {
+                        alert('Please fill in all required fields.');
+                        return;
+                    }
+                    
+                    // Prepare WhatsApp message
+                    const whatsappMessage = `New Contact Form Submission:\n\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || 'Not provided'}\nSubject: ${data.subject}\nMessage: ${data.message}`;
+                    const encodedMessage = encodeURIComponent(whatsappMessage);
+                    
+                    // Open WhatsApp
+                    window.open(`https://wa.me/7324980654?text=${encodedMessage}`, '_blank');
+                    
+                    // Show success message
+                    alert('Thank you for your message! We have opened WhatsApp for you to send the message. We\'ll respond within 24 hours.');
+                    
+                    // Reset form
+                    contactForm.reset();
+                });
+            }
+            
+            // Update social links from config
+            const socialConfig = window.SOCIAL_CONFIG;
+            if (socialConfig) {
+                const instagramLink = document.getElementById('instagram-link-contact');
+                const youtubeLink = document.getElementById('youtube-link-contact');
+                
+                if (instagramLink && socialConfig.social.instagram) {
+                    instagramLink.href = socialConfig.social.instagram;
+                }
+                
+                if (youtubeLink && socialConfig.social.youtube) {
+                    youtubeLink.href = socialConfig.social.youtube;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

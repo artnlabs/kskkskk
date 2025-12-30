@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs | ARTN LABS - Frequently Asked Questions about AI Development</title>
+    <meta name="description" content="Find answers to frequently asked questions about AI development services, pricing, timelines, and processes at ARTN LABS.">
+    <meta name="keywords" content="AI development FAQs, website development questions, app development FAQ, pricing questions">
+    <!-- Same head structure as index.html -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        .faq-hero {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+        }
+
+        .faq-categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: var(--gray);
+            font-family: var(--font-sans);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            color: white;
+        }
+
+        .faq-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .faq-question {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .faq-question h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin: 0;
+            color: white;
+        }
+
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle::before {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease-out;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 1000px;
+        }
+
+        .faq-answer-content {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .faq-answer-content p {
+            margin-bottom: 15px;
+        }
+
+        .faq-answer-content ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .faq-answer-content li {
+            margin-bottom: 8px;
+        }
+
+        .contact-cta {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 60px;
+            text-align: center;
+            margin-top: 80px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .contact-cta p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        @media (max-width: 768px) {
+            .faq-categories {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .category-btn {
+                white-space: nowrap;
+            }
+            
+            .contact-cta {
+                padding: 40px 20px;
+            }
+            
+            .faq-question h3 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Same preloader and navigation as index.html -->
+
+    <!-- FAQ Hero -->
+    <section class="hero faq-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Frequently Asked <span class="gradient-text">Questions</span>
+                </h1>
+                <p class="hero-description">
+                    Find answers to common questions about our AI development services, processes, and pricing.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Categories -->
+            <div class="faq-categories">
+                <button class="category-btn active" data-category="all">All Questions</button>
+                <button class="category-btn" data-category="services">Services</button>
+                <button class="category-btn" data-category="pricing">Pricing</button>
+                <button class="category-btn" data-category="process">Process</button>
+                <button class="category-btn" data-category="technical">Technical</button>
+                <button class="category-btn" data-category="support">Support</button>
+            </div>
+
+            <!-- FAQ Sections -->
+            <div class="faq-content">
+                <!-- Services FAQs -->
+                <div class="faq-section" data-category="services">
+                    <h2 class="section-title">🤖 Services & AI Development</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>What AI development services do you offer?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>We offer a comprehensive range of AI development services including:</p>
+                                    <ul>
+                                        <li>AI-powered website development</li>
+                                        <li>Mobile app development with AI features</li>
+                                        <li>Custom machine learning model development</li>
+                                        <li>AI chatbot development and integration</li>
+                                        <li>Natural Language Processing solutions</li>
+                                        <li>Computer vision applications</li>
+                                        <li>Predictive analytics and data science</li>
+                                        <li>AI consulting and strategy</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>How is AI integrated into your websites?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>We integrate AI into websites through various methods:</p>
+                                    <ul>
+                                        <li><strong>Personalized Content:</strong> AI algorithms that show content based on user behavior</li>
+                                        <li><strong>Intelligent Chatbots:</strong> AI-powered customer support that learns from interactions</li>
+                                        <li><strong>Smart Search:</strong> Natural language search that understands user intent</li>
+                                        <li><strong>Recommendation Engines:</strong> Product/content recommendations based on user preferences</li>
+                                        <li><strong>Automated SEO:</strong> AI that optimizes content and structure for search engines</li>
+                                        <li><strong>Predictive Analytics:</strong> Tools that forecast user behavior and trends</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Do you develop native apps or cross-platform?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>We develop both native and cross-platform apps, depending on your requirements:</p>
+                                    <ul>
+                                        <li><strong>Native iOS:</strong> Swift/SwiftUI development for optimal Apple ecosystem performance</li>
+                                        <li><strong>Native Android:</strong> Kotlin/Java development with Material Design</li>
+                                        <li><strong>Cross-platform:</strong> React Native/Flutter for cost-effective development on both platforms</li>
+                                        <li><strong>Progressive Web Apps:</strong> Web apps that work like native apps</li>
+                                    </ul>
+                                    <p>We recommend the best approach based on your budget, timeline, and performance requirements.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Can you integrate AI into my existing website/app?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Yes, we can integrate AI capabilities into your existing website or mobile application. Our process includes:</p>
+                                    <ul>
+                                        <li>Technical assessment of your current system</li>
+                                        <li>Identifying AI integration opportunities</li>
+                                        <li>Developing custom AI modules</li>
+                                        <li>Seamless integration with minimal disruption</li>
+                                        <li>Testing and optimization</li>
+                                        <li>Training for your team</li>
+                                    </ul>
+                                    <p>We work with various technologies and can integrate with most existing systems.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing FAQs -->
+                <div class="faq-section" data-category="pricing">
+                    <h2 class="section-title">💰 Pricing & Packages</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>What are your pricing models?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>We offer flexible pricing models to suit different needs:</p>
+                                    <ul>
+                                        <li><strong>Fixed Price:</strong> For well-defined projects with clear requirements</li>
+                                        <li><strong>Time & Material:</strong> For projects with evolving requirements</li>
+                                        <li><strong>Monthly Retainer:</strong> For ongoing development and maintenance</li>
+                                        <li><strong>Custom Packages:</strong> Tailored solutions for specific needs</li>
+                                    </ul>
+                                    <p>All our pricing is transparent with no hidden costs. We provide detailed quotes before starting any project.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>What's included in your website packages?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Our website packages typically include:</p>
+                                    <ul>
+                                        <li>Custom design and development</li>
+                                        <li>Responsive layout (mobile-friendly)</li>
+                                        <li>Basic SEO optimization</li>
+                                        <li>Contact forms and lead capture</li>
+                                        <li>Basic AI features (chatbot, recommendations)</li>
+                                        <li>Content management system (if needed)</li>
+                                        <li>Basic training and documentation</li>
+                                        <li>1 month of free support</li>
+                                    </ul>
+                                    <p>Additional features like e-commerce, advanced AI, and custom integrations are available as add-ons.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Do you offer payment plans?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Yes, we offer flexible payment plans to make our services accessible:</p>
+                                    <ul>
+                                        <li><strong>For projects under $1,000:</strong> 50% upfront, 50% on delivery</li>
+                                        <li><strong>For projects $1,000 - $5,000:</strong> 40% upfront, 30% at milestone, 30% on delivery</li>
+                                        <li><strong>For projects over $5,000:</strong> Custom payment schedule with multiple milestones</li>
+                                        <li><strong>Retainer packages:</strong> Monthly payments</li>
+                                    </ul>
+                                    <p>We accept various payment methods including bank transfer, UPI, and PayPal.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Are there any hidden costs?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>No, we believe in complete transparency. All costs are discussed and agreed upon before starting the project. Potential additional costs that might arise include:</p>
+                                    <ul>
+                                        <li>Third-party service fees (hosting, APIs, etc.)</li>
+                                        <li>Additional features requested during development</li>
+                                        <li>Ongoing maintenance after the support period</li>
+                                        <li>Major design changes after approval</li>
+                                    </ul>
+                                    <p>We always communicate any potential additional costs before proceeding.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process FAQs -->
+                <div class="faq-section" data-category="process">
+                    <h2 class="section-title">⚡ Development Process</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>What is your development process?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Our development process follows these stages:</p>
+                                    <ol>
+                                        <li><strong>Discovery:</strong> Understanding your requirements and goals</li>
+                                        <li><strong>Planning:</strong> Creating project roadmap and AI strategy</li>
+                                        <li><strong>Design:</strong> UI/UX design and AI model architecture</li>
+                                        <li><strong>Development:</strong> Coding and AI model training</li>
+                                        <li><strong>Testing:</strong> Quality assurance and AI model validation</li>
+                                        <li><strong>Deployment:</strong> Launch and integration</li>
+                                        <li><strong>Support:</strong> Maintenance and optimization</li>
+                                    </ol>
+                                    <p>We maintain regular communication throughout the process with weekly updates.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>How long does a typical project take?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Project timelines vary based on complexity:</p>
+                                    <ul>
+                                        <li><strong>Basic AI Website:</strong> 7-10 business days</li>
+                                        <li><strong>Standard Business Website:</strong> 15-20 business days</li>
+                                        <li><strong>E-commerce Website:</strong> 25-35 business days</li>
+                                        <li><strong>Mobile App MVP:</strong> 3-4 weeks</li>
+                                        <li><strong>Full-featured App:</strong> 6-8 weeks</li>
+                                        <li><strong>Custom AI Solution:</strong> 4-12 weeks</li>
+                                    </ul>
+                                    <p>These are estimates - actual timelines depend on project requirements and feedback speed.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>How do you handle communication during the project?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>We maintain transparent communication through:</p>
+                                    <ul>
+                                        <li><strong>Weekly Video Calls:</strong> Regular progress updates and discussions</li>
+                                        <li><strong>Project Management Tools:</strong> Trello/Asana for task tracking</li>
+                                        <li><strong>Daily Updates:</strong> WhatsApp/Email updates on progress</li>
+                                        <li><strong>Shared Documents:</strong> Google Docs for collaboration</li>
+                                        <li><strong>Version Control:</strong> GitHub for code sharing</li>
+                                        <li><strong>Staging Environment:</strong> Live preview of work in progress</li>
+                                    </ul>
+                                    <p>We're available during business hours for quick questions and support.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Can I see progress during development?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Yes, we provide multiple ways to track progress:</p>
+                                    <ul>
+                                        <li><strong>Staging Site:</strong> Live preview of the development</li>
+                                        <li><strong>Regular Demos:</strong> Weekly video demonstrations</li>
+                                        <li><strong>Progress Reports:</strong> Detailed weekly reports</li>
+                                        <li><strong>Test Accounts:</strong> Access to test features</li>
+                                        <li><strong>Version Control Access:</strong> View code changes</li>
+                                        <li><strong>AI Model Metrics:</strong> Performance reports for AI components</li>
+                                    </ul>
+                                    <p>We encourage regular feedback to ensure the project meets your expectations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical FAQs -->
+                <div class="faq-section" data-category="technical">
+                    <h2 class="section-title">💻 Technical Questions</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>What technologies do you use?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>We use modern, industry-standard technologies:</p>
+                                    <ul>
+                                        <li><strong>Frontend:</strong> React, Vue.js, HTML5, CSS3, JavaScript</li>
+                                        <li><strong>Mobile:</strong> React Native, Flutter, Swift, Kotlin</li>
+                                        <li><strong>Backend:</strong> Node.js, Python, Firebase, AWS</li>
+                                        <li><strong>AI/ML:</strong> TensorFlow, PyTorch, scikit-learn</li>
+                                        <li><strong>Databases:</strong> Firebase Firestore, PostgreSQL, MongoDB</li>
+                                        <li><strong>DevOps:</strong> Docker, GitHub Actions, AWS/GCP</li>
+                                        <li><strong>Tools:</strong> Git, Figma, Jira, Slack</li>
+                                    </ul>
+                                    <p>We choose the best technology stack for each project's specific needs.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Do you provide hosting services?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Yes, we offer hosting services and recommendations:</p>
+                                    <ul>
+                                        <li><strong>Recommended Hosting:</strong> Netlify, Vercel, Firebase Hosting</li>
+                                        <li><strong>Premium Hosting:</strong> AWS, Google Cloud, Azure</li>
+                                        <li><strong>Managed Hosting:</strong> We can manage hosting for you</li>
+                                        <li><strong>Self-hosting:</strong> We can help you set up your own hosting</li>
+                                    </ul>
+                                    <p>We typically recommend serverless hosting for better performance and scalability. Hosting costs are separate from development costs.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>How do you ensure website security?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>We implement multiple security measures:</p>
+                                    <ul>
+                                        <li><strong>SSL Encryption:</strong> HTTPS for all sites</li>
+                                        <li><strong>Security Headers:</strong> CSP, HSTS, X-Frame-Options</li>
+                                        <li><strong>Input Validation:</strong> Protection against XSS and SQL injection</li>
+                                        <li><strong>Authentication:</strong> Secure login systems</li>
+                                        <li><strong>Regular Updates:</strong> Keeping dependencies updated</li>
+                                        <li><strong>Security Audits:</strong> Regular vulnerability scanning</li>
+                                        <li><strong>Backup Systems:</strong> Regular automated backups</li>
+                                        <li><strong>DDoS Protection:</strong> Protection against attacks</li>
+                                    </ul>
+                                    <p>Security is built into our development process from the start.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Do your websites work on all devices?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Yes, all our websites are fully responsive and work on:</p>
+                                    <ul>
+                                        <li><strong>Desktop:</strong> All modern browsers (Chrome, Firefox, Safari, Edge)</li>
+                                        <li><strong>Tablets:</strong> iPad, Android tablets, and other devices</li>
+                                        <li><strong>Mobile:</strong> iPhone, Android phones, and other smartphones</li>
+                                        <li><strong>Screen Readers:</strong> Accessibility for visually impaired users</li>
+                                        <li><strong>Different Resolutions:</strong> From 320px to 4K displays</li>
+                                    </ul>
+                                    <p>We test on multiple devices and browsers to ensure compatibility.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support FAQs -->
+                <div class="faq-section" data-category="support">
+                    <h2 class="section-title">🛠️ Support & Maintenance</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>What support do you offer after launch?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Our post-launch support includes:</p>
+                                    <ul>
+                                        <li><strong>Free Support Period:</strong> 1 month of free support for bug fixes</li>
+                                        <li><strong>Training:</strong> Detailed training on how to use your website/app</li>
+                                        <li><strong>Documentation:</strong> Complete technical and user documentation</li>
+                                        <li><strong>Maintenance Plans:</strong> Optional ongoing maintenance packages</li>
+                                        <li><strong>Emergency Support:</strong> Priority support for critical issues</li>
+                                        <li><strong>Updates:</strong> Security and feature updates</li>
+                                        <li><strong>Backup Management:</strong> Regular backup services</li>
+                                        <li><strong>Performance Monitoring:</strong> Ongoing performance optimization</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>How much does ongoing maintenance cost?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Maintenance costs vary based on requirements:</p>
+                                    <ul>
+                                        <li><strong>Basic Maintenance:</strong> $50-100/month for updates and security</li>
+                                        <li><strong>Standard Maintenance:</strong> $100-200/month including minor updates</li>
+                                        <li><strong>Premium Maintenance:</strong> $200-500/month with priority support</li>
+                                        <li><strong>Custom Packages:</strong> Tailored based on specific needs</li>
+                                    </ul>
+                                    <p>Maintenance typically includes hosting, updates, security monitoring, backups, and basic support.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>Do you provide training?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>Yes, comprehensive training is included:</p>
+                                    <ul>
+                                        <li><strong>Admin Training:</strong> How to manage content and users</li>
+                                        <li><strong>Technical Training:</strong> For your technical team</li>
+                                        <li><strong>User Training:</strong> For end-users of the system</li>
+                                        <li><strong>AI Model Training:</strong> How to maintain and update AI models</li>
+                                        <li><strong>Video Tutorials:</strong> Recorded training sessions</li>
+                                        <li><strong>Documentation:</strong> Detailed written guides</li>
+                                        <li><strong>Q&A Sessions:</strong> Live question and answer sessions</li>
+                                    </ul>
+                                    <p>Training is tailored to your team's technical level and needs.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <h3>What if I need changes after the project is complete?</h3>
+                                <div class="faq-toggle"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    <p>We offer flexible options for post-project changes:</p>
+                                    <ul>
+                                        <li><strong>Maintenance Plans:</strong> Regular updates and changes included</li>
+                                        <li><strong>Hourly Rates:</strong> For occasional changes and updates</li>
+                                        <li><strong>Project-based:</strong> For larger changes or new features</li>
+                                        <li><strong>Retainer:</strong> Monthly allocation for ongoing work</li>
+                                    </ul>
+                                    <p>We maintain all project documentation and code, so we can quickly implement changes as needed.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact CTA -->
+            <div class="contact-cta">
+                <h2>Still Have Questions?</h2>
+                <p>Can't find the answer you're looking for? Our team is here to help. Contact us for personalized assistance.</p>
+                <a href="contact.html" class="btn btn-primary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Same footer and modal as index.html -->
+
+    <script>
+        // FAQ functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ toggle
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                });
+            });
+
+            // Category filtering
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const faqSections = document.querySelectorAll('.faq-section');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const category = btn.dataset.category;
+                    
+                    // Show/hide sections
+                    faqSections.forEach(section => {
+                        if (category === 'all' || section.dataset.category === category) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+                    
+                    // Scroll to first visible section
+                    const firstVisible = document.querySelector('.faq-section[style="display: block"]');
+                    if (firstVisible) {
+                        firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+
+            // Open specific FAQ from URL hash
+            const hash = window.location.hash;
+            if (hash) {
+                const faqId = hash.substring(1);
+                const targetFaq = document.getElementById(faqId);
+                if (targetFaq) {
+                    targetFaq.scrollIntoView({ behavior: 'smooth' });
+                    targetFaq.classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

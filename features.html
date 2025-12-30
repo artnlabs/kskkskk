@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Features | ARTN LABS - Cutting-edge AI Capabilities</title>
+    <meta name="description" content="Explore our advanced AI features including machine learning, natural language processing, computer vision, and predictive analytics.">
+    <meta name="keywords" content="AI features, machine learning, NLP, computer vision, predictive analytics">
+    <!-- Same head structure as index.html -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+ 
+  <style>
+        /* 16:9 Hero Section */
+        .features-hero {
+            position: relative;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+            margin-top: 70px; /* For fixed navbar */
+        }
+
+        /* 16:9 Aspect Ratio Container */
+        .hero-16-9 {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio (9/16 = 0.5625) */
+        }
+
+        .hero-16-9 .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.15), 
+                rgba(6, 182, 212, 0.15),
+                rgba(139, 92, 246, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-16-9 .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        /* Optional: Add pattern overlay */
+        .hero-16-9 .pattern-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 25% 25%, var(--primary) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, var(--accent) 2px, transparent 2px);
+            background-size: 60px 60px;
+        }
+
+        /* Floating elements for visual interest */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+        }
+
+        .float-1 {
+            width: 200px;
+            height: 200px;
+            background: var(--primary);
+            top: 20%;
+            left: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-2 {
+            width: 150px;
+            height: 150px;
+            background: var(--accent);
+            bottom: 30%;
+            right: 15%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .float-3 {
+            width: 100px;
+            height: 100px;
+            background: var(--secondary);
+            top: 40%;
+            right: 25%;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            33% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            66% {
+                transform: translateY(10px) translateX(-10px);
+            }
+        }
+
+        /* Ensure content is visible on all screens */
+        @media (max-width: 768px) {
+            .hero-16-9 {
+                padding-bottom: 75%; /* Taller on mobile for better readability */
+            }
+            
+            .hero-16-9 .hero-content {
+                top: 50%;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .hero-16-9 {
+                padding-bottom: 45%; /* Wider on large screens */
+                max-height: 80vh;
+            }
+        }
+
+        /* Features Section Styles */
+        .feature-category {
+            margin-bottom: 80px;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .category-description {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .feature-tag {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tech-stack {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin-top: 80px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .tech-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .tech-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .tech-category {
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-description {
+            font-size: 1.125rem;
+            color: var(--gray);
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .cta-card {
+                padding: 40px 20px;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <div class="logo-pulse"></div>
+                <span class="logo-text">ARTN</span>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">ARTN <span class="logo-sub">LABS</span></span>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="features.html" class="nav-link active">Features</a>
+                <a href="marketplace.html" class="nav-link">Marketplace</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="marketplace.html" class="btn btn-primary">Get Started</a>
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 16:9 Features Hero -->
+    <section class="features-hero">
+        <div class="hero-16-9">
+            <div class="hero-background">
+                <!-- Floating background elements -->
+                <div class="floating-element float-1"></div>
+                <div class="floating-element float-2"></div>
+                <div class="floating-element float-3"></div>
+                
+                <!-- Pattern overlay -->
+                <div class="pattern-overlay"></div>
+                
+                <!-- Content -->
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-text">🚀 AI-Powered Features</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Advanced <span class="gradient-text">AI Capabilities</span>
+                    </h1>
+                    
+                    <p class="hero-description">
+                        Explore our cutting-edge AI features that power intelligent digital experiences and drive business growth.
+                    </p>
+                    
+                    <div class="hero-actions">
+                        <a href="#features" class="btn btn-primary btn-lg">
+                            <span>Explore Features</span>
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4.16675 10H15.8334M15.8334 10L10.0001 4.16666M15.8334 10L10.0001 15.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Features -->
+    <section id="features" class="section">
+        <div class="container">
+            <!-- Machine Learning -->
+            <div class="feature-category">
+                <div class="category-header">
+                    <h2 class="category-title">🤖 Machine Learning</h2>
+                    <p class="category-description">Advanced algorithms that learn from data and improve over time</p>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3 class="feature-title">Predictive Analytics</h3>
+                        <p class="feature-description">Forecast trends and behaviors using historical data and statistical algorithms.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Regression</span>
+                            <span class="feature-tag">Time Series</span>
+                            <span class="feature-tag">Forecasting</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3 class="feature-title">Recommendation Systems</h3>
+                        <p class="feature-description">Personalized suggestions based on user behavior and preferences.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Collaborative Filtering</span>
+                            <span class="feature-tag">Content-based</span>
+                            <span class="feature-tag">Hybrid</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🔮</div>
+                        <h3 class="feature-title">Anomaly Detection</h3>
+                        <p class="feature-description">Identify unusual patterns that could indicate fraud or errors.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Statistical Analysis</span>
+                            <span class="feature-tag">Pattern Recognition</span>
+                            <span class="feature-tag">Real-time Monitoring</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Natural Language Processing -->
+            <div class="feature-category">
+                <div class="category-header">
+                    <h2 class="category-title">💬 Natural Language Processing</h2>
+                    <p class="category-description">Understanding and generating human language with AI</p>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3 class="feature-title">Intelligent Chatbots</h3>
+                        <p class="feature-description">Conversational AI that understands context and provides relevant responses.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Context Awareness</span>
+                            <span class="feature-tag">Multi-language</span>
+                            <span class="feature-tag">Sentiment Analysis</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3 class="feature-title">Text Analysis</h3>
+                        <p class="feature-description">Extract insights, sentiment, and entities from text data.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Sentiment Analysis</span>
+                            <span class="feature-tag">Entity Recognition</span>
+                            <span class="feature-tag">Topic Modeling</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🎙️</div>
+                        <h3 class="feature-title">Speech Recognition</h3>
+                        <p class="feature-description">Convert speech to text with high accuracy and real-time processing.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Real-time Processing</span>
+                            <span class="feature-tag">Noise Cancellation</span>
+                            <span class="feature-tag">Multi-language</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Computer Vision -->
+            <div class="feature-category">
+                <div class="category-header">
+                    <h2 class="category-title">👁️ Computer Vision</h2>
+                    <p class="category-description">AI that can see, understand, and process visual information</p>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🖼️</div>
+                        <h3 class="feature-title">Image Recognition</h3>
+                        <p class="feature-description">Identify objects, people, text, and scenes in images.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Object Detection</span>
+                            <span class="feature-tag">Face Recognition</span>
+                            <span class="feature-tag">OCR</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🎥</div>
+                        <h3 class="feature-title">Video Analysis</h3>
+                        <p class="feature-description">Real-time video processing for security, analytics, and automation.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Motion Detection</span>
+                            <span class="feature-tag">Activity Recognition</span>
+                            <span class="feature-tag">Real-time</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h3 class="feature-title">Augmented Reality</h3>
+                        <p class="feature-description">Overlay digital information onto the real world using AI vision.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">3D Object Detection</span>
+                            <span class="feature-tag">Markerless AR</span>
+                            <span class="feature-tag">Real-time Rendering</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automation -->
+            <div class="feature-category">
+                <div class="category-header">
+                    <h2 class="category-title">⚡ Intelligent Automation</h2>
+                    <p class="category-description">AI-driven automation for business processes</p>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3 class="feature-title">Process Automation</h3>
+                        <p class="feature-description">Automate repetitive tasks and workflows with AI decision-making.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Workflow Automation</span>
+                            <span class="feature-tag">Decision Trees</span>
+                            <span class="feature-tag">Rule-based Systems</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📧</div>
+                        <h3 class="feature-title">Email Automation</h3>
+                        <p class="feature-description">Intelligent email categorization, response, and follow-up.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Smart Categorization</span>
+                            <span class="feature-tag">Auto-responses</span>
+                            <span class="feature-tag">Priority Sorting</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3 class="feature-title">Data Processing</h3>
+                        <p class="feature-description">Automated data extraction, cleaning, and analysis pipelines.</p>
+                        <div class="feature-tags">
+                            <span class="feature-tag">Data Extraction</span>
+                            <span class="feature-tag">Data Cleaning</span>
+                            <span class="feature-tag">Automated Reporting</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="section">
+        <div class="container">
+            <div class="tech-stack">
+                <div class="section-header">
+                    <h2 class="section-title">Our <span class="gradient-text">Technology</span> Stack</h2>
+                    <p class="section-subtitle">Built with cutting-edge tools and frameworks</p>
+                </div>
+                
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="tech-icon">🤖</div>
+                        <div class="tech-name">TensorFlow</div>
+                        <div class="tech-category">ML Framework</div>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <div class="tech-icon">🧠</div>
+                        <div class="tech-name">PyTorch</div>
+                        <div class="tech-category">ML Framework</div>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <div class="tech-icon">🔤</div>
+                        <div class="tech-name">GPT-4</div>
+                        <div class="tech-category">NLP</div>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <div class="tech-icon">👁️</div>
+                        <div class="tech-name">OpenCV</div>
+                        <div class="tech-category">Computer Vision</div>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <div class="tech-icon">⚛️</div>
+                        <div class="tech-name">React</div>
+                        <div class="tech-category">Frontend</div>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <div class="tech-icon">📱</div>
+                        <div class="tech-name">Flutter</div>
+                        <div class="tech-category">Mobile</div>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <div class="tech-icon">🔥</div>
+                        <div class="tech-name">Firebase</div>
+                        <div class="tech-category">Backend</div>
+                    </div>
+                    
+                    <div class="tech-item">
+                        <div class="tech-icon">☁️</div>
+                        <div class="tech-name">AWS</div>
+                        <div class="tech-category">Cloud</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-content">
+                    <h2 class="cta-title">Want These Features in Your Project?</h2>
+                    <p class="cta-description">Let's discuss how AI can transform your business</p>
+
+                    <!-- WhatsApp CTA Button -->
+                    <a 
+                        href="https://wa.me/7324980654?text=Hello%20ARTN%20LABS%20Team!%20👋%0A%0AI%20want%20to%20book%20a%20consultation%20for%20my%20project.%0A%0APlease%20contact%20me.%0A%0AThanks!"
+                        target="_blank"
+                        class="btn btn-primary btn-lg"
+                    >
+                        Book a Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">A</div>
+                        <span class="logo-text">ARTN <span class="logo-sub">LABS</span></span>
+                    </div>
+                    <p class="footer-description">
+                        Building intelligent digital experiences with cutting-edge AI technology.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/artnlabs" class="social-link" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 16a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.5"/>
+                                <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="18" cy="6" r="1" fill="currentColor"/>
+                            </svg>
+                        </a>
+                        <a href="https://youtube.com/@artnlabs" class="social-link" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M10 15l5.19-3L10 9v6z" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Contact</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M14 10.6667C14 11.4 13.4 12 12.6667 12H3.33333C2.59333 12 2 11.4 2 10.6667V5.33333C2 4.6 2.59333 4 3.33333 4H12.6667C13.4 4 14 4.6 14 5.33333V10.6667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12.6667 5.3335L8.00004 8.66683L3.33337 5.3335" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>support@artnlabs.shop</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M14.6667 12.6667C14.6667 13.4 14.0667 14 13.3333 14H2.66667C1.93333 14 1.33333 13.4 1.33333 12.6667V3.33333C1.33333 2.6 1.93333 2 2.66667 2H13.3333C14.0667 2 14.6667 2.6 14.6667 3.33333V12.6667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 11.3333C9.28867 11.3333 10.3333 10.2887 10.3333 9C10.3333 7.71133 9.28867 6.66667 8 6.66667C6.71133 6.66667 5.66667 7.71133 5.66667 9C5.66667 10.2887 6.71133 11.3333 8 11.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.3333 6.66667H12.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>East Champaran, Bihar, India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 ARTN LABS. All rights reserved. Crafted with ❤️ in India.</p>
+                <p>Founder: <strong>Ashu Kumar</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

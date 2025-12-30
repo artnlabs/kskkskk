@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline | ARTN LABS</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        .offline-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: var(--darker);
+        }
+
+        .offline-content {
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .offline-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .offline-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .offline-message {
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .offline-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--danger);
+            animation: blink 1s infinite;
+        }
+
+        .status-indicator.online {
+            background: var(--success);
+            animation: none;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .cached-pages {
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .cached-pages h3 {
+            margin-bottom: 15px;
+            color: white;
+            font-size: 1.125rem;
+        }
+
+        .cached-pages ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .cached-pages li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .cached-pages a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .cached-pages a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-content">
+            <div class="offline-icon">📡</div>
+            <h1 class="offline-title">You're Offline</h1>
+            <p class="offline-message">
+                It looks like you've lost your internet connection. 
+                Don't worry - you can still access previously visited pages.
+                We'll automatically reconnect you when the internet is available.
+            </p>
+            
+            <div class="offline-actions">
+                <button onclick="window.location.reload()" class="btn btn-primary">
+                    Try Again
+                </button>
+                <button onclick="window.location.href='/'" class="btn btn-outline">
+                    Go Home
+                </button>
+            </div>
+
+            <div class="connection-status">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <span id="statusText">Checking connection...</span>
+            </div>
+
+            <div class="cached-pages">
+                <h3>Available Offline:</h3>
+                <ul id="cachedPagesList">
+                    <!-- Dynamic list of cached pages will be added here -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check connection status
+        function updateConnectionStatus() {
+            const indicator = document.getElementById('statusIndicator');
+            const text = document.getElementById('statusText');
+            
+            if (navigator.onLine) {
+                indicator.classList.add('online');
+                text.textContent = 'Connected - You can now refresh the page';
+                
+                // Auto-refresh after 3 seconds if online
+                setTimeout(() => {
+                    window.location.reload();
+                }, 3000);
+            } else {
+                indicator.classList.remove('online');
+                text.textContent = 'No internet connection';
+            }
+        }
+
+        // Get cached pages
+        async function getCachedPages() {
+            if ('caches' in window) {
+                try {
+                    const cache = await caches.open('artn-labs-static-v1.0.0');
+                    const requests = await cache.keys();
+                    
+                    const pages = requests
+                        .filter(req => req.url.includes(window.location.origin))
+                        .map(req => {
+                            const url = new URL(req.url);
+                            return {
+                                url: url.pathname,
+                                title: getPageTitle(url.pathname)
+                            };
+                        })
+                        .filter(page => page.title && page.url !== '/offline.html');
+                    
+                    displayCachedPages(pages);
+                } catch (error) {
+                    console.error('Error getting cached pages:', error);
+                }
+            }
+        }
+
+        // Get page title from URL
+        function getPageTitle(url) {
+            const titles = {
+                '/': 'Home',
+                '/index.html': 'Home',
+                '/about.html': 'About Us',
+                '/services.html': 'Services',
+                '/features.html': 'Features',
+                '/marketplace.html': 'Marketplace',
+                '/blog.html': 'Blog',
+                '/contact.html': 'Contact',
+                '/faq.html': 'FAQ',
+                '/privacy-policy.html': 'Privacy Policy',
+                '/terms-conditions.html': 'Terms & Conditions'
+            };
+            
+            return titles[url] || null;
+        }
+
+        // Display cached pages
+        function displayCachedPages(pages) {
+            const list = document.getElementById('cachedPagesList');
+            
+            if (pages.length > 0) {
+                list.innerHTML = pages.map(page => `
+                    <li>
+                        <a href="${page.url}">${page.title}</a>
+                    </li>
+                `).join('');
+            } else {
+                list.innerHTML = '<li>No cached pages available</li>';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateConnectionStatus();
+            getCachedPages();
+            
+            // Listen for connection changes
+            window.addEventListener('online', updateConnectionStatus);
+            window.addEventListener('offline', updateConnectionStatus);
+            
+            // Check connection every 5 seconds
+            setInterval(updateConnectionStatus, 5000);
+        });
+    </script>
+</body>
+</html>

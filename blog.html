@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Blog | ARTN LABS - Latest AI News, Tutorials & Insights</title>
+    <meta name="description" content="Stay updated with the latest AI trends, development tutorials, and industry insights from ARTN LABS experts.">
+    <meta name="keywords" content="AI blog, machine learning, web development, tutorials, tech news">
+    <!-- Same head structure as index.html -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <style>
+  /* Only BLOG page */
+  .menu-toggle{
+    display: none !important;
+  }
+</style>
+<style>
+        /* 16:9 Blog Hero Section */
+        .blog-hero {
+            position: relative;
+            width: 100%;
+            padding: 0;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero-16-9 {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.15), 
+                rgba(6, 182, 212, 0.15),
+                rgba(139, 92, 246, 0.1));
+        }
+
+        .hero-16-9 .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        /* Gradient overlay */
+        .gradient-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(99, 102, 241, 0.3) 0%, 
+                transparent 50%),
+                radial-gradient(circle at 70% 70%, 
+                rgba(6, 182, 212, 0.3) 0%, 
+                transparent 50%);
+            opacity: 0.5;
+        }
+
+        /* Animated grid pattern */
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+
+        /* Floating text elements */
+        .floating-text {
+            position: absolute;
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
+            animation: floatText 20s linear infinite;
+        }
+
+        .floating-text:nth-child(1) {
+            top: 20%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-text:nth-child(2) {
+            top: 40%;
+            right: 10%;
+            animation-delay: -5s;
+        }
+
+        .floating-text:nth-child(3) {
+            bottom: 30%;
+            left: 15%;
+            animation-delay: -10s;
+        }
+
+        .floating-text:nth-child(4) {
+            bottom: 20%;
+            right: 20%;
+            animation-delay: -15s;
+        }
+
+        @keyframes floatText {
+            0% {
+                transform: translateX(-100px) rotate(-5deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateX(100vw) rotate(5deg);
+                opacity: 0;
+            }
+        }
+
+        /* Blog specific styles */
+        .blog-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: var(--gray);
+            font-family: var(--font-sans);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            color: white;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .blog-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .blog-card:hover .blog-image::after {
+            transform: translateX(100%);
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .blog-title {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .blog-title a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .blog-title a:hover {
+            color: var(--primary);
+        }
+
+        .blog-excerpt {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        .blog-date {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .blog-read-time {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+
+        .loader {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(99, 102, 241, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        .no-posts {
+            text-align: center;
+            padding: 60px;
+            color: var(--gray);
+            grid-column: 1 / -1;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .page-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            color: white;
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            color: white;
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .cta-description {
+            font-size: 1.125rem;
+            color: var(--gray);
+            margin-bottom: 32px;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form .form-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            color: white;
+            font-family: var(--font-sans);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .newsletter-form input::placeholder {
+            color: var(--gray);
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .hero-16-9 {
+                padding-bottom: 75%;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .blog-filters {
+                justify-content: center;
+            }
+            
+            .newsletter-form .form-group {
+                flex-direction: column;
+            }
+            
+            .cta-card {
+                padding: 40px 20px;
+            }
+            
+            .floating-text {
+                display: none; /* Hide floating text on mobile */
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .hero-16-9 {
+                padding-bottom: 45%;
+                max-height: 80vh;
+            }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <div class="logo-pulse"></div>
+                <span class="logo-text">ARTN</span>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">A</div>
+                <span class="logo-text">ARTN <span class="logo-sub">LABS</span></span>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="features.html" class="nav-link">Features</a>
+                <a href="marketplace.html" class="nav-link">Marketplace</a>
+                <a href="blog.html" class="nav-link active">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="marketplace.html" class="btn btn-primary">Get Started</a>
+                <button class="menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 16:9 Blog Hero -->
+    <section class="blog-hero">
+        <div class="hero-16-9">
+            <!-- Background elements -->
+            <div class="gradient-overlay"></div>
+            <div class="grid-pattern"></div>
+            
+            <!-- Floating text elements -->
+            <div class="floating-text">🤖 AI Insights</div>
+            <div class="floating-text">💻 Web Development</div>
+            <div class="floating-text">📱 Mobile Tech</div>
+            <div class="floating-text">🚀 Future Tech</div>
+            
+            <!-- Content -->
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-text">📚 Latest Updates</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    AI <span class="gradient-text">Insights</span> & Tutorials
+                </h1>
+                
+                <p class="hero-description">
+                    Latest news, tutorials, and insights about AI, web development, and technology trends.
+                </p>
+                
+                <div class="hero-actions">
+                    <a href="#blog-posts" class="btn btn-primary btn-lg">
+                        <span>Explore Articles</span>
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M4.16675 10H15.8334M15.8334 10L10.0001 4.16666M15.8334 10L10.0001 15.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section id="blog-posts" class="section">
+        <div class="container">
+            <!-- Filters -->
+            <div class="blog-filters">
+                <button class="filter-btn active" data-filter="all">All Posts</button>
+                <button class="filter-btn" data-filter="ai">Artificial Intelligence</button>
+                <button class="filter-btn" data-filter="web">Web Development</button>
+                <button class="filter-btn" data-filter="mobile">Mobile Development</button>
+                <button class="filter-btn" data-filter="tutorial">Tutorials</button>
+                <button class="filter-btn" data-filter="news">News</button>
+            </div>
+
+            <!-- Blog Posts Grid -->
+            <div class="blog-grid" id="blogPosts">
+                <!-- Dynamic content will be loaded here -->
+                <div class="loading">
+                    <div class="loader"></div>
+                    <p>Loading blog posts...</p>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Dynamic pagination will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-content">
+                    <h2 class="cta-title">Stay Updated with AI Trends</h2>
+                    <p class="cta-description">Subscribe to our newsletter for the latest insights</p>
+                    <form id="newsletterForm" class="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" placeholder="Enter your email" required>
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">A</div>
+                        <span class="logo-text">ARTN <span class="logo-sub">LABS</span></span>
+                    </div>
+                    <p class="footer-description">
+                        Building intelligent digital experiences with cutting-edge AI technology.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/artnlabs" class="social-link" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 16a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.5"/>
+                                <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="18" cy="6" r="1" fill="currentColor"/>
+                            </svg>
+                        </a>
+                        <a href="https://youtube.com/@artnlabs" class="social-link" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M10 15l5.19-3L10 9v6z" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="marketplace.html">Marketplace</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">Contact</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M14 10.6667C14 11.4 13.4 12 12.6667 12H3.33333C2.59333 12 2 11.4 2 10.6667V5.33333C2 4.6 2.59333 4 3.33333 4H12.6667C13.4 4 14 4.6 14 5.33333V10.6667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12.6667 5.3335L8.00004 8.66683L3.33337 5.3335" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>support@artnlabs.shop</span>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M14.6667 12.6667C14.6667 13.4 14.0667 14 13.3333 14H2.66667C1.93333 14 1.33333 13.4 1.33333 12.6667V3.33333C1.33333 2.6 1.93333 2 2.66667 2H13.3333C14.0667 2 14.6667 2.6 14.6667 3.33333V12.6667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 11.3333C9.28867 11.3333 10.3333 10.2887 10.3333 9C10.3333 7.71133 9.28867 6.66667 8 6.66667C6.71133 6.66667 5.66667 7.71133 5.66667 9C5.66667 10.2887 6.71133 11.3333 8 11.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M11.3333 6.66667H12.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>East Champaran, Bihar, India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 ARTN LABS. All rights reserved. Crafted with ❤️ in India.</p>
+                <p>Founder: <strong>Ashu Kumar</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAfXfpNkZj42KIi5eIP4eBRuuZqugTq5cY",
+            authDomain: "artnlabsshop.firebaseapp.com",
+            projectId: "artnlabsshop",
+            storageBucket: "artnlabsshop.firebasestorage.app",
+            messagingSenderId: "380380592504",
+            appId: "1:380380592504:web:fa7fedc3611dd45f67b08d"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Blog system
+        class BlogSystem {
+            constructor() {
+                this.currentPage = 1;
+                this.postsPerPage = 6;
+                this.currentFilter = 'all';
+                this.posts = [];
+                this.init();
+            }
+
+            async init() {
+                await this.loadPosts();
+                this.setupFilters();
+                this.setupNewsletter();
+            }
+
+            async loadPosts() {
+                try {
+                    const snapshot = await db.collection('blogs')
+                        .where('status', '==', 'published')
+                        .orderBy('createdAt', 'desc')
+                        .get();
+
+                    this.posts = snapshot.docs.map(doc => ({
+                        id: doc.id,
+                        ...doc.data()
+                    }));
+
+                    this.renderPosts();
+                    this.renderPagination();
+                } catch (error) {
+                    console.error('Error loading posts:', error);
+                    document.getElementById('blogPosts').innerHTML = `
+                        <div class="no-posts">
+                            <p>Error loading posts. Please try again later.</p>
+                        </div>
+                    `;
+                }
+            }
+
+            renderPosts() {
+                const blogPosts = document.getElementById('blogPosts');
+                const filteredPosts = this.getFilteredPosts();
+                const startIndex = (this.currentPage - 1) * this.postsPerPage;
+                const endIndex = startIndex + this.postsPerPage;
+                const pagePosts = filteredPosts.slice(startIndex, endIndex);
+
+                if (pagePosts.length === 0) {
+                    blogPosts.innerHTML = `
+                        <div class="no-posts">
+                            <p>No blog posts found. Check back soon!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = '';
+                pagePosts.forEach(post => {
+                    const date = post.createdAt?.toDate() || new Date();
+                    const formattedDate = date.toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                    });
+
+                    // Calculate reading time (approx 200 words per minute)
+                    const wordCount = post.content?.split(/\s+/).length || 0;
+                    const readingTime = Math.ceil(wordCount / 200);
+
+                    // Extract category from tags or use default
+                    const category = post.tags?.[0] || 'AI';
+
+                    html += `
+                        <div class="blog-card" data-category="${category.toLowerCase()}">
+                            <div class="blog-image">
+                                ${post.emoji || '🤖'}
+                            </div>
+                            <div class="blog-content">
+                                <span class="blog-category">${category}</span>
+                                <h3 class="blog-title">
+                                    <a href="blog-post.html?slug=${post.slug}">${post.title}</a>
+                                </h3>
+                                <p class="blog-excerpt">${this.getExcerpt(post.content, 150)}</p>
+                                <div class="blog-meta">
+                                    <span class="blog-date">📅 ${formattedDate}</span>
+                                    <span class="blog-read-time">⏱️ ${readingTime} min read</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                blogPosts.innerHTML = html;
+            }
+
+            getExcerpt(content, maxLength) {
+                if (!content) return 'No content available.';
+                
+                // Remove HTML tags if any
+                const plainText = content.replace(/<[^>]*>/g, '');
+                
+                if (plainText.length <= maxLength) {
+                    return plainText;
+                }
+                
+                return plainText.substr(0, maxLength).trim() + '...';
+            }
+
+            getFilteredPosts() {
+                if (this.currentFilter === 'all') {
+                    return this.posts;
+                }
+                
+                return this.posts.filter(post => {
+                    const tags = post.tags || [];
+                    return tags.some(tag => 
+                        tag.toLowerCase().includes(this.currentFilter.toLowerCase())
+                    );
+                });
+            }
+
+            renderPagination() {
+                const filteredPosts = this.getFilteredPosts();
+                const totalPages = Math.ceil(filteredPosts.length / this.postsPerPage);
+                const pagination = document.getElementById('pagination');
+
+                if (totalPages <= 1) {
+                    pagination.innerHTML = '';
+                    return;
+                }
+
+                let html = '';
+
+                // Previous button
+                html += `
+                    <a href="#" class="page-btn ${this.currentPage === 1 ? 'disabled' : ''}" 
+                       data-page="${this.currentPage - 1}">
+                        &laquo;
+                    </a>
+                `;
+
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || 
+                        (i >= this.currentPage - 2 && i <= this.currentPage + 2)) {
+                        html += `
+                            <a href="#" class="page-btn ${i === this.currentPage ? 'active' : ''}" 
+                               data-page="${i}">
+                                ${i}
+                            </a>
+                        `;
+                    } else if (i === this.currentPage - 3 || i === this.currentPage + 3) {
+                        html += '<span class="page-dots">...</span>';
+                    }
+                }
+
+                // Next button
+                html += `
+                    <a href="#" class="page-btn ${this.currentPage === totalPages ? 'disabled' : ''}" 
+                       data-page="${this.currentPage + 1}">
+                        &raquo;
+                    </a>
+                `;
+
+                pagination.innerHTML = html;
+
+                // Add event listeners
+                pagination.querySelectorAll('.page-btn:not(.disabled)').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.currentPage = parseInt(btn.dataset.page);
+                        this.renderPosts();
+                        this.renderPagination();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                });
+            }
+
+            setupFilters() {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.filter-btn').forEach(b => 
+                            b.classList.remove('active')
+                        );
+                        btn.classList.add('active');
+                        
+                        this.currentFilter = btn.dataset.filter;
+                        this.currentPage = 1;
+                        this.renderPosts();
+                        this.renderPagination();
+                    });
+                });
+            }
+
+            setupNewsletter() {
+                const form = document.getElementById('newsletterForm');
+                if (form) {
+                    form.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const email = form.querySelector('input[type="email"]').value;
+                        
+                        // Store in localStorage for demo purposes
+                        // In production, you would send to a server
+                        let subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
+                        subscribers.push({
+                            email: email,
+                            date: new Date().toISOString()
+                        });
+                        localStorage.setItem('newsletter_subscribers', JSON.stringify(subscribers));
+                        
+                        alert('Thank you for subscribing! You\'ll receive our latest updates.');
+                        form.reset();
+                    });
+                }
+            }
+        }
+
+        // Initialize blog system when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new BlogSystem();
+        });
+    </script>
+
+
+</body>
+</html>
